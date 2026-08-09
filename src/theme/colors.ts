@@ -1,0 +1,16 @@
+export const colors = {
+  background: '#FAF9FE',
+  backgroundEnd: '#F6F1FF',
+  card: 'rgba(255, 255, 255, 0.86)',
+  cardPressed: 'rgba(247, 243, 255, 0.96)',
+  label: '#15192F',
+  secondaryLabel: '#72758D',
+  tertiaryLabel: '#9698AA',
+  primary: '#844BFF',
+  primaryDark: '#6F35E8',
+  primarySoft: '#F0E9FF',
+  border: 'rgba(79, 64, 125, 0.11)',
+  separator: 'rgba(84, 80, 112, 0.16)',
+  success: '#35B75B',
+  white: '#FFFFFF',
+} as const;

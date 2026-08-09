@@ -28,18 +28,27 @@ const FEATURES = [
   { icon: ShieldCheck, title: 'Private by\nDefault' },
 ] as const;
 
-export function OnboardingScreen() {
+type OnboardingScreenProps = {
+  onGetStarted: () => void;
+};
+
+export function OnboardingScreen({ onGetStarted }: OnboardingScreenProps) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
   const contentWidth = Math.min(width - 40, 560);
   const compact = height < 760;
   const artworkHeight = Math.min(contentWidth * 0.61, compact ? 245 : 300);
+  const topPadding = Math.max(insets.top, 20) + (compact ? 10 : 22);
+  const bottomPadding = Math.max(insets.bottom, 18) + 12;
+  const contentMinHeight = height - topPadding - bottomPadding;
 
   const handleGetStarted = () => {
     if (process.env.EXPO_OS === 'ios') {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
+
+    onGetStarted();
   };
 
   return (
@@ -48,87 +57,97 @@ export function OnboardingScreen() {
       locations={[0, 0.55, 1]}
       style={styles.background}
     >
-      <View pointerEvents="none" style={[styles.glow, styles.topGlow]} />
-      <View pointerEvents="none" style={[styles.glow, styles.bottomGlow]} />
-
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[
           styles.scrollContent,
           {
             minHeight: height,
-            paddingTop: Math.max(insets.top, 20) + (compact ? 10 : 22),
-            paddingBottom: Math.max(insets.bottom, 18) + 12,
+            paddingTop: topPadding,
+            paddingBottom: bottomPadding,
           },
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={[styles.content, { width: contentWidth }]}>
-          <Image
-            source={require('../../../assets/header-dark.png')}
-            style={{ width: Math.min(contentWidth * 0.48, 220), aspectRatio: 2.81 }}
-            contentFit="contain"
-            accessibilityLabel="Veilr, clean before you share"
-          />
+        <View
+          style={[
+            styles.content,
+            { minHeight: contentMinHeight, width: contentWidth },
+          ]}
+        >
+          <View style={[styles.hero, compact && styles.compactHero]}>
+            <Image
+              source={require('../../../assets/header-dark.png')}
+              style={{ width: Math.min(contentWidth * 0.48, 220), aspectRatio: 2.81 }}
+              contentFit="contain"
+              accessibilityLabel="Veilr, clean before you share"
+            />
 
-          <View style={styles.intro}>
-            <Text
-              accessibilityRole="header"
-              maxFontSizeMultiplier={1.35}
-              style={[styles.title, compact && styles.compactTitle]}
-            >
-              Clean before{`\n`}you <Text style={styles.titleAccent}>share.</Text>
-            </Text>
-            <Text maxFontSizeMultiplier={1.5} style={styles.subtitle}>
-              Remove metadata and hide sensitive details with one tap.
-            </Text>
-          </View>
-
-          <Image
-            source={require('../../../assets/oboarding-asset.png')}
-            style={{ width: '100%', height: artworkHeight }}
-            contentFit="contain"
-            accessibilityLabel="A protected photo with location, device, and other sensitive details removed"
-          />
-
-          <View accessibilityLabel="Veilr privacy benefits" style={styles.features}>
-            {FEATURES.map((feature, index) => (
-              <View key={feature.title} style={styles.featureItem}>
-                {index > 0 ? <View style={styles.featureDivider} /> : null}
-                <feature.icon
-                  accessibilityElementsHidden
-                  color={palette.purple}
-                  importantForAccessibility="no"
-                  size={30}
-                  strokeWidth={1.8}
-                />
-                <Text maxFontSizeMultiplier={1.3} style={styles.featureTitle}>
-                  {feature.title}
-                </Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.actions}>
-            <Pressable
-              accessibilityRole="button"
-              onPress={handleGetStarted}
-              style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}
-            >
-              <LinearGradient
-                colors={['#8B45F5', '#665CFF', '#7789FF']}
-                end={{ x: 1, y: 0.5 }}
-                start={{ x: 0, y: 0.5 }}
-                style={styles.primaryButtonGradient}
+            <View style={styles.intro}>
+              <Text
+                accessibilityRole="header"
+                maxFontSizeMultiplier={1.35}
+                style={[styles.title, compact && styles.compactTitle]}
               >
-                <Text maxFontSizeMultiplier={1.25} style={styles.primaryButtonText}>
-                  Get Started
-                </Text>
-                <Text accessibilityElementsHidden importantForAccessibility="no" style={styles.arrow}>
-                  ›
-                </Text>
-              </LinearGradient>
-            </Pressable>
+                Clean before{`\n`}you <Text style={styles.titleAccent}>share.</Text>
+              </Text>
+              <Text maxFontSizeMultiplier={1.5} style={styles.subtitle}>
+                Remove metadata and hide sensitive details with one tap.
+              </Text>
+            </View>
+
+            <Image
+              source={require('../../../assets/oboarding-asset.png')}
+              style={{ width: '100%', height: artworkHeight }}
+              contentFit="contain"
+              accessibilityLabel="A protected photo with location, device, and other sensitive details removed"
+            />
+          </View>
+
+          <View style={[styles.bottomContent, compact && styles.compactBottomContent]}>
+            <View accessibilityLabel="Veilr privacy benefits" style={styles.features}>
+              {FEATURES.map((feature, index) => (
+                <View key={feature.title} style={styles.featureItem}>
+                  {index > 0 ? <View style={styles.featureDivider} /> : null}
+                  <feature.icon
+                    accessibilityElementsHidden
+                    color={palette.purple}
+                    importantForAccessibility="no"
+                    size={30}
+                    strokeWidth={1.8}
+                  />
+                  <Text maxFontSizeMultiplier={1.3} style={styles.featureTitle}>
+                    {feature.title}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            <View style={styles.actions}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={handleGetStarted}
+                style={({ pressed }) => [styles.primaryButton, pressed && styles.buttonPressed]}
+              >
+                <LinearGradient
+                  colors={['#8B45F5', '#665CFF', '#7789FF']}
+                  end={{ x: 1, y: 0.5 }}
+                  start={{ x: 0, y: 0.5 }}
+                  style={styles.primaryButtonGradient}
+                >
+                  <Text maxFontSizeMultiplier={1.25} style={styles.primaryButtonText}>
+                    Get Started
+                  </Text>
+                  <Text
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                    style={styles.arrow}
+                  >
+                    ›
+                  </Text>
+                </LinearGradient>
+              </Pressable>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -140,28 +159,22 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
   },
-  glow: {
-    position: 'absolute',
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: 'rgba(177, 121, 255, 0.13)',
-  },
-  topGlow: {
-    top: 180,
-    right: -150,
-  },
-  bottomGlow: {
-    bottom: -130,
-    left: -120,
-  },
   scrollContent: {
     alignItems: 'center',
     paddingHorizontal: 20,
   },
   content: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 24,
+  },
+  hero: {
+    width: '100%',
     alignItems: 'center',
     gap: 20,
+  },
+  compactHero: {
+    gap: 14,
   },
   intro: {
     alignItems: 'center',
@@ -214,6 +227,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 18,
     textAlign: 'center',
+  },
+  bottomContent: {
+    width: '100%',
+    gap: 24,
+  },
+  compactBottomContent: {
+    gap: 18,
   },
   actions: {
     width: '100%',
