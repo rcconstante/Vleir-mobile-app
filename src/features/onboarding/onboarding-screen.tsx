@@ -1,9 +1,6 @@
 import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import LockKeyhole from 'lucide-react-native/icons/lock-keyhole';
-import ShieldCheck from 'lucide-react-native/icons/shield-check';
-import UserRound from 'lucide-react-native/icons/user-round';
 import {
   Pressable,
   ScrollView,
@@ -14,6 +11,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SymbolIcon } from '@/components/ui/symbol-icon';
+
 const palette = {
   background: '#FBFAFF',
   navy: '#151D3B',
@@ -23,9 +22,9 @@ const palette = {
 } as const;
 
 const FEATURES = [
-  { icon: LockKeyhole, title: '100%\nOn-Device' },
-  { icon: UserRound, title: 'No Account\nNeeded' },
-  { icon: ShieldCheck, title: 'Private by\nDefault' },
+  { icon: 'lock.fill', title: '100%\nOn-Device' },
+  { icon: 'person.crop.circle.badge.xmark', title: 'No Account\nNeeded' },
+  { icon: 'checkmark.shield.fill', title: 'Private by\nDefault' },
 ] as const;
 
 type OnboardingScreenProps = {
@@ -109,13 +108,7 @@ export function OnboardingScreen({ onGetStarted }: OnboardingScreenProps) {
               {FEATURES.map((feature, index) => (
                 <View key={feature.title} style={styles.featureItem}>
                   {index > 0 ? <View style={styles.featureDivider} /> : null}
-                  <feature.icon
-                    accessibilityElementsHidden
-                    color={palette.purple}
-                    importantForAccessibility="no"
-                    size={30}
-                    strokeWidth={1.8}
-                  />
+                  <SymbolIcon name={feature.icon} size={24} tintColor={palette.purple} />
                   <Text maxFontSizeMultiplier={1.3} style={styles.featureTitle}>
                     {feature.title}
                   </Text>
@@ -182,15 +175,15 @@ const styles = StyleSheet.create({
   },
   title: {
     color: palette.navy,
-    fontSize: 48,
+    fontSize: 40,
     fontWeight: '800',
     letterSpacing: -1.9,
-    lineHeight: 52,
+    lineHeight: 44,
     textAlign: 'center',
   },
   compactTitle: {
-    fontSize: 42,
-    lineHeight: 46,
+    fontSize: 36,
+    lineHeight: 40,
   },
   titleAccent: {
     color: palette.purple,
@@ -198,9 +191,9 @@ const styles = StyleSheet.create({
   subtitle: {
     maxWidth: 390,
     color: palette.secondary,
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '500',
-    lineHeight: 26,
+    lineHeight: 20,
     textAlign: 'center',
   },
   features: {
@@ -223,9 +216,9 @@ const styles = StyleSheet.create({
   },
   featureTitle: {
     color: palette.navy,
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '600',
-    lineHeight: 18,
+    lineHeight: 16,
     textAlign: 'center',
   },
   bottomContent: {
@@ -247,7 +240,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 14px 28px rgba(113, 75, 236, 0.28)',
   },
   primaryButtonGradient: {
-    minHeight: 60,
+    minHeight: 54,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -255,7 +248,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: palette.white,
-    fontSize: 19,
+    fontSize: 17,
     fontWeight: '700',
   },
   arrow: {

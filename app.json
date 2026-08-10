@@ -3,25 +3,66 @@
     "name": "Veilr",
     "slug": "veilr",
     "version": "1.0.0",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "scheme": "veilr",
+    "platforms": ["ios"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#F8F7FF",
-        "foregroundImage": "./assets/icon.png"
+      "bundleIdentifier": "com.veilr.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Veilr uses the camera only to capture files you choose to protect.",
+        "NSPhotoLibraryUsageDescription": "Veilr reads only photos you select for private on-device cleaning.",
+        "NSPhotoLibraryAddUsageDescription": "Veilr saves a clean copy only when you ask it to.",
+        "NSFaceIDUsageDescription": "Use Face ID to protect access to private files inside Veilr."
       },
-      "predictiveBackGestureEnabled": false
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": ["C617.1"]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]
+          }
+        ]
+      }
     },
     "plugins": [
-      "expo-image"
+      "expo-image",
+      "expo-router",
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use Face ID to protect access to private files inside Veilr."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Veilr reads only photos you select for private on-device cleaning.",
+          "cameraPermission": "Veilr uses the camera only to capture files you choose to protect."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Veilr reads only photos you select for private on-device cleaning.",
+          "savePhotosPermission": "Veilr saves a clean copy only when you ask it to."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "17.0"
+          }
+        }
+      ]
     ]
   }
 }
